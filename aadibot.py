@@ -3,6 +3,24 @@ from discord.ext import commands
 import logging
 from dotenv import load_dotenv
 import os
+
+from flask import Flask
+from threading import Thread
+
+app = Flask("")
+
+@app.route("/")
+def home():
+    return "Bot is alive!"
+
+def run_server():
+    app.run(host="0.0.0.0", port=8080)
+
+Thread(target=run_server, daemon=True).start()
+
+
+
+
 load_dotenv()
 
 SECRET_TOKEN=os.getenv("DISCORD_KEY")
@@ -31,7 +49,7 @@ async def remove_spam(ctx, user : discord.Member):
 				if message.author==user:
 					await message.delete()
 					print(f"message deleted")
-		except:
+		except discord.Forbidden:
 			pass
 """
 @bot.command()
